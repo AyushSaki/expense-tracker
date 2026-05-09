@@ -1,88 +1,40 @@
-\# 💰 Smart Expense Tracker with AI Chatbot
+# 💰 Smart Expense Tracker with AI Chatbot
 
+A full-stack web application to track daily expenses with AI-powered financial advice.
 
+## ✨ Features
 
-\## 📌 Project Overview
+- 🔐 User Login & Registration
+- ➕ Add / Delete Expenses with Date
+- 📊 Dashboard with Category Summary
+- 📈 Pie Chart Analytics using Chart.js
+- 📄 Monthly Expense Statement
+- 🤖 AI Chatbot for spending insights
 
-This is a full-stack web application built using \*\*Flask (Python)\*\* and \*\*SQLite database\*\*.  
+## 🛠️ Tech Stack
 
-It helps users manage daily expenses, categorize spending, view analytics, and interact with an AI-style chatbot.
+- **Backend**: Python + Flask
+- **Database**: SQLite
+- **Frontend**: HTML, CSS, JavaScript
+- **Charts**: Chart.js
 
-
-
-\---
-
-
-
-\## 🚀 Features
-
-
-
-\- 🔐 User Login System
-
-\- ➕ Add / Delete Expenses
-
-\- 📅 Date-wise tracking
-
-\- 🏷️ Custom + dropdown categories
-
-\- 📊 Pie Chart Analytics (Chart.js)
-
-\- 📄 Monthly Statement View
-
-\- 🤖 AI Chatbot for financial advice
-
-
-
-\---
-
-
-
-\## 🛠️ Tech Stack
-
-
-
-\- Frontend: HTML, CSS, JavaScript  
-
-\- Backend: Python Flask  
-
-\- Database: SQLite  
-
-\- Visualization: Chart.js  
-
-
-
-\---
-
-
-
-\## 🤖 AI Chatbot Features
-
-
-
-\- Total spending analysis  
-
-\- Category breakdown  
-
-\- Savings suggestions  
-
-\- Overspending alerts  
-
-\- Monthly prediction  
-
-
-
-\---
-
-
-
-\## ▶️ How to Run
-
-
+## 🚀 How to Run Locally
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/AyushSaki/expense-tracker.git
 
-pip install flask
+# 2. Go to project folder
+cd expense-tracker
 
+# 3. Create virtual environment
+python3 -m venv venv
+
+# 4. Activate virtual environment
+source venv/bin/activate   # On Mac/Linux
+
+# 5. Install dependencies
+pip install -r requirements.txt
+
+# 6. Run the application
 python app.py
-
