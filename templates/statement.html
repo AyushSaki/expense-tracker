@@ -1,0 +1,30 @@
+<h2>📄 Expense Statement</h2>
+
+<form method="POST">
+    <label>Start Date:</label>
+    <input type="date" name="start_date">
+
+    <label>End Date:</label>
+    <input type="date" name="end_date">
+
+    <button type="submit">Filter</button>
+</form>
+
+<br>
+
+<table border="1">
+<tr>
+    <th>Category</th>
+    <th>Total</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/dashboard">⬅ Back</a>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>💸 Add Expense</h1>
+
+    <form action="/add" method="POST">
+        <input type="number" name="amount" placeholder="Enter Amount" required>
+
+       <label>Category (choose or type):</label>
+
+<select name="category_select" id="category_select" onchange="fillCategory()">
+    <option value="">-- Select Category --</option>
+    <option value="Food">🍔 Food</option>
+    <option value="Travel">✈️ Travel</option>
+    <option value="Shopping">🛍️ Shopping</option>
+    <option value="Bills">💡 Bills</option>
+    <option value="Other">📌 Other</option>
+</select>
+
+<br><br>
+
+<input type="text" name="category" id="category_input" placeholder="Or type custom category (e.g. Party, Gym)">
+<br><br>
+          <label>Date:</label>
+          <input type="date" name="date" required>
+          <br><br>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <a href="/dashboard">📊 View Dashboard</a><br>
+
+    <a href="/logout" class="logout">Logout</a>
+</div>
+<script>
+function fillCategory() {
+    let select = document.getElementById("category_select");
+    let input = document.getElementById("category_input");
+
+    if(select.value !== "") {
+        input.value = select.value;
+    }
+}
+</script>
+</body>
+</html>

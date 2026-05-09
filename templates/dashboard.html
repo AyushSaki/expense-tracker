@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Expense Dashboard</h1>
+
+    <!-- ================= TABLE ================= -->
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense[0] }}</td>
+            <td>{{ expense[1] }}</td>
+            <td>{{ expense[2] }}</td>
+            <td>{{ expense[3] }}</td>
+            <td>
+                <a href="/delete/{{ expense[0] }}" class="delete-btn">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <!-- ================= LINKS ================= -->
+    <a href="/home">➕ Add More</a><br>
+    <a href="/statement">📄 View Statement</a><br>
+    <a href="/logout" class="logout">Logout</a>
+
+    <hr>
+
+    <!-- ================= SUMMARY ================= -->
+    <h2>📈 Category Summary</h2>
+
+    {% for i in range(categories|length) %}
+        <p>{{ categories[i] }} : ₹ {{ amounts[i] }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- ================= PIE CHART ================= -->
+    <h2>📊 Expense Analytics</h2>
+
+    <canvas id="pieChart" width="400" height="400"></canvas>
+
+    <hr>
+
+    <!-- ================= CHATBOT UI ================= -->
+    <h2>🤖 AI Expense Assistant</h2>
+
+    <div id="chat-box" style="
+        border:1px solid #ccc;
+        height:200px;
+        overflow-y:auto;
+        padding:10px;
+        background:#f9f9f9;
+        border-radius:10px;
+    "></div>
+
+    <br>
+
+    <input type="text" id="msg" placeholder="Ask about saving money..." style="width:70%; padding:8px;">
+    <button onclick="sendMsg()">Send</button>
+
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('pieChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: {{ categories | tojson }},
+        datasets: [{
+            data: {{ amounts | tojson }},
+            backgroundColor: [
+                "#ff6384",
+                "#36a2eb",
+                "#ffce56",
+                "#4bc0c0",
+                "#9966ff",
+                "#ff9f40"
+            ]
+        }]
+    }
+});
+</script>
+
+<script>
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+
+    if(msg.trim() === "") return;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "message=" + msg
+    })
+    .then(res => res.json())
+    .then(data => {
+        let box = document.getElementById("chat-box");
+
+        box.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+        box.innerHTML += "<p><b>Bot:</b> " + data.reply + "</p>";
+
+        box.scrollTop = box.scrollHeight;
+
+        document.getElementById("msg").value = "";
+    });
+}
+</script>
+
+</body>
+</html>
